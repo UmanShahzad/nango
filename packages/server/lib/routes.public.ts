@@ -289,8 +289,8 @@ publicAPI.route('/webhook/:environmentUuid/:providerConfigKey').post(webhookIngr
 publicAPI.use('/catalog', jsonContentTypeMiddleware);
 publicAPI.route('/catalog/providers').get(rateLimiterMiddleware, getPublicCatalogProviders);
 publicAPI.route('/catalog/providers/:provider').get(rateLimiterMiddleware, getPublicCatalogProvider);
-publicAPI.route('/catalog/providers/:provider/functions').get(rateLimiterMiddleware, getPublicCatalogFunctions);
-publicAPI.route('/catalog/providers/:provider/functions/:name').get(rateLimiterMiddleware, getPublicCatalogFunction);
+publicAPI.route('/catalog/providers/:provider/functions').get(envAuth, withEnvironmentTarget, getPublicCatalogFunctions);
+publicAPI.route('/catalog/providers/:provider/functions/:name').get(envAuth, withEnvironmentTarget, getPublicCatalogFunction);
 
 publicAPI.use('/providers', jsonContentTypeMiddleware);
 publicAPI.route('/providers').get(connectSessionOrEnvAuth, withEnvironmentTarget, acceptLanguageMiddleware, getPublicProviders);
